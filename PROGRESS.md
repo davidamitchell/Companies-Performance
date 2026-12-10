@@ -572,3 +572,14 @@ Issue requested: decompose and refine the Phase 20 feature set into clean, coher
 ### Why
 
 PR #35 revealed that the scorecard averaged data across selected organisations, destroying the comparative signal that the rest of the dashboard is built around. The fix is architectural: the scorecard must show individual bank values in multi-bank mode, consistent with every other tab.
+
+## 2026-12-10 — Refresh RBNZ dashboard data (manual upload)
+
+### What changed
+
+- Replaced `data/Bank-Financial-Strength-Dashboard-Data.xlsx` with the 10-12-2026 RBNZ download (now includes 2026-Q3).
+- Re-ran `scripts/process_data.py` (21,588 rows) and `scripts/compute_productivity.py` (1,194 rows).
+
+### Why
+
+The scheduled Fetch Data workflow has failed since 2026-06-01: the RBNZ dashboard host returns 403 with `cf-mitigated: challenge` (Cloudflare) to non-browser clients, so the file was uploaded manually. The workflow fix is still open.
