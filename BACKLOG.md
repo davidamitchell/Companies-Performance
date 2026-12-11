@@ -2049,7 +2049,7 @@ Source is blocked for automation (ADR-0008). Completed in the documentation PR.
 
 ### W-0103
 
-status: ready
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 
@@ -2060,6 +2060,10 @@ A single documented path loads the RBNZ B2 OCR file: `parse_ocr` falls back to a
 ### Context
 
 `data/raw/*.xlsx` is git-ignored, so a manual OCR upload currently needs `git add -f`. No workflow runs `process_ocr.py`, and `ocr.json` has never been committed, so the OCR overlay silently renders nothing. Needs tests for the fallback. Depends on a real B2 file to validate the parser.
+
+### Notes
+
+`committed_file` fallback and `Process Uploads` workflow added.
 
 ---
 
@@ -2129,7 +2133,7 @@ Found while auditing the 2026-12-10 data load. No manual edits to values: if the
 
 ### W-0108
 
-status: ready
+status: done
 created: 2026-12-11
 updated: 2026-12-11
 
@@ -2140,6 +2144,10 @@ A workflow runs `process_data.py` and `compute_productivity.py` and opens a pull
 ### Context
 
 After a manual upload nothing triggers processing today (`Process Data` only follows `Fetch Data`). Must follow the idempotency guard (`git diff --cached --quiet`) and keep scripts under `scripts/` with tests per the Actions conventions.
+
+### Notes
+
+Implemented as the bot-commit `Process Uploads` workflow (consistent with existing workflows) rather than a PR; revisit if direct bot commits to `main` become a concern.
 
 ---
 

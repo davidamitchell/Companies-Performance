@@ -41,9 +41,9 @@ Feeds `data/processed/metrics.csv`, `docs/data/processed/metrics.json`, and (wit
 Feeds `data/processed/ocr.csv` and `docs/data/processed/ocr.json`, which drive the OCR line and rate-change annotations on the site. Until this is loaded those features render nothing.
 
 1. Open <https://www.rbnz.govt.nz/statistics/series/data-file-index-page>, find **B2 Wholesale interest rates**, and download **Monthly close** (`hb2-monthly-close.xlsx`).
-2. Save as `data/raw/rbnz-ocr.xlsx`. The path is git-ignored (`data/raw/*.xlsx`), so stage it with `git add -f data/raw/rbnz-ocr.xlsx`.
-3. Regenerate: `.venv/bin/python scripts/process_ocr.py`.
-4. The OCR processing step is not in any workflow yet (BACKLOG W-0103).
+2. Save as `data/rbnz-ocr.xlsx` (the `committed_file` in `config/sources.yaml`; `data/raw/*.xlsx` is git-ignored).
+3. Regenerate: `.venv/bin/python scripts/process_ocr.py` (writes `data/processed/ocr.csv` and `docs/data/processed/ocr.json`).
+4. The parser has only been tested against mocked workbooks. On the first real upload, confirm the log shows the expected OCR column and a latest quarter that matches the RBNZ site.
 
 Other public sources (**unverified**, not yet evaluated; tracked as BACKLOG W-0104):
 
@@ -102,5 +102,6 @@ Image-based PDFs (for example Rabobank's balance sheet) yield null values with a
 | Workflow | Use |
 |---|---|
 | Fetch Data | Manual only, and currently blocked by the RBNZ 403. Do not use. |
-| Process Data / Compute Productivity | Manual dispatch re-runs processing and commits straight to `main`. Prefer the local scripts and a PR. |
+| Process Uploads | Runs automatically when the dashboard XLSX, `data/rbnz-ocr.xlsx` or `data/reference/**` changes on `main`; regenerates metrics, productivity and OCR and commits them as the bot. Because a PR already includes regenerated outputs when you run the scripts locally, this is a safety net for web-UI uploads. |
+| Process Data / Compute Productivity | Manual dispatch re-runs one step and commits straight to `main`. |
 | Download Disclosures | Manual dispatch for banks whose CDN allows runners. |

@@ -613,3 +613,9 @@ The RBNZ block means data refresh is manual, but the procedure was undocumented,
 - Friction: a git-ignore rule (`data/raw/*.xlsx`) conflicts with manual OCR upload; captured as W-0103.
 - Root cause of the stale data: no per-source freshness check; W-0109 addresses the class.
 - Assumption not verified: public OCR alternatives (W-0104).
+
+## 2026-12-11 — W-0103 and W-0108: OCR load path and Process Uploads workflow
+
+- `parse_ocr` falls back to `committed_file` (`data/rbnz-ocr.xlsx`); test added.
+- New `.github/workflows/process-uploads.yml` regenerates metrics, productivity and OCR when an uploaded source changes on main.
+- Docs (`data-refresh.md`, `AGENTS.md`, `README.md`) and CHANGELOG updated. Parser still untested on a real B2 file.

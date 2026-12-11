@@ -61,7 +61,7 @@ Several sources cannot be fetched by GitHub Actions because the hosts block data
 | Source | Committed path | Cadence |
 |---|---|---|
 | RBNZ Bank Financial Strength Dashboard XLSX | `data/Bank-Financial-Strength-Dashboard-Data.xlsx` | Quarterly |
-| RBNZ B2 OCR XLSX | `data/raw/rbnz-ocr.xlsx` | Quarterly |
+| RBNZ B2 OCR XLSX | `data/rbnz-ocr.xlsx` | Quarterly |
 | Employee / customer reference | `data/reference/employees.csv`, `customers.csv` | Annual |
 | Bank disclosure PDFs | `data/raw/financial_disclosures/<bank>/` | Half-yearly |
 

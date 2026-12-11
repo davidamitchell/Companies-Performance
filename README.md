@@ -57,6 +57,7 @@ make check && make test
 | Process Data | Manual | Parse the dashboard XLSX into `metrics.csv` / `metrics.json` |
 | Compute Productivity | Manual | Derive per-employee and per-customer metrics |
 | Download Disclosures | Manual | Fetch bank disclosure PDFs where the bank allows it |
+| Process Uploads | Push to main (source files) / manual | Regenerate processed data when an uploaded source file changes |
 | Deploy Pages | Manual / push to main | Deploy `docs/` to GitHub Pages |
 
 ## Reference

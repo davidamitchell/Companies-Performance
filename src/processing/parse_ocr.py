@@ -15,7 +15,7 @@ Monthly → quarterly conversion: for each calendar quarter
 last available monthly value (i.e. March, June, September, December).
 
 The XLSX is expected at the path declared in ``config/sources.yaml``
-under ``ocr.xlsx_sources[0].output_file``.  If that file is absent, the
+under ``ocr.xlsx_sources[0].output_file`` or ``committed_file``.  If neither exists, the
 module falls back to any ``rbnz-ocr*.xlsx`` in ``data/raw/``.
 """
 
@@ -128,13 +128,11 @@ def _resolve_xlsx_path(
 
     # Try path from sources_config
     if sources_config is not None:
-        output_file = (
-            (sources_config.get("ocr") or {}).get("xlsx_sources", [{}])[0].get("output_file")
-        )
-        if output_file:
-            candidate = Path(output_file)
-            if candidate.exists():
-                return candidate
+        source = (sources_config.get("ocr") or {}).get("xlsx_sources", [{}])[0]
+        # output_file is the fetched copy (git-ignored); committed_file is the manual upload
+        for key in ("output_file", "committed_file"):
+            if source.get(key) and Path(source[key]).exists():
+                return Path(source[key])
 
     # Fallback: glob in raw_dir
     base = raw_dir or Path(__file__).parent.parent.parent / "data" / "raw"
@@ -144,7 +142,7 @@ def _resolve_xlsx_path(
         return Path(matches[0])
 
     raise FileNotFoundError(
-        "No OCR XLSX found.  Run the fetch-data workflow or place rbnz-ocr.xlsx in data/raw/."
+        "No OCR XLSX found.  Run the fetch-data workflow or commit rbnz-ocr.xlsx to data/ (see data-refresh.md)."
     )
 
 
