@@ -583,3 +583,14 @@ PR #35 revealed that the scorecard averaged data across selected organisations, 
 ### Why
 
 The scheduled Fetch Data workflow has failed since 2026-06-01: the RBNZ dashboard host returns 403 with `cf-mitigated: challenge` (Cloudflare) to non-browser clients, so the file was uploaded manually. The workflow fix is still open.
+
+## 2026-12-11 — Spike: automated RBNZ fetch; move to manual refresh
+
+### What changed
+
+- Removed the monthly cron from `.github/workflows/fetch-data.yml` (manual dispatch only).
+- Added ADR-0008 and indexed it; added a CHANGELOG entry.
+
+### Why
+
+Spike showed the RBNZ host refuses both plain HTTP and a headless Chromium from a datacenter IP (Cloudflare 403 / "access restricted"), so Playwright would not fix the scheduled fetch. Manual quarterly upload is the chosen approach.

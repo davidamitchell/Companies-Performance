@@ -4,13 +4,12 @@ name: Fetch Data
 # it to data/raw/.  The workflow is idempotent — re-running it will
 # overwrite the existing file with the latest version.
 #
-# Triggers: workflow_dispatch (manual) and a monthly schedule on the 1st
-# of each month at 06:00 UTC, to pick up the latest RBNZ quarterly release.
+# Triggers: workflow_dispatch (manual) only.  The RBNZ host blocks GitHub
+# runner IPs (Cloudflare 403), so the scheduled run was removed; see
+# docs-adr/0008-manual-rbnz-refresh-cloudflare-block.md.
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 1 * *'
 
 jobs:
   fetch:
