@@ -179,6 +179,24 @@ ANZ,Expenses per Employee,255323.94,2025-Q4,productivity,triangulated
 ANZ,Profit per Customer,914.57,2025-Q4,productivity,estimated
 ANZ,Gross Income per Customer,1941.29,2025-Q4,productivity,estimated
 ANZ,Expenses per Customer,647.43,2025-Q4,productivity,estimated
+ANZ,Profit per Employee,398197.18,2026-Q1,productivity,triangulated
+ANZ,Gross Income per Employee,801915.49,2026-Q1,productivity,triangulated
+ANZ,Expenses per Employee,247267.61,2026-Q1,productivity,triangulated
+ANZ,Profit per Customer,1009.71,2026-Q1,productivity,estimated
+ANZ,Gross Income per Customer,2033.43,2026-Q1,productivity,estimated
+ANZ,Expenses per Customer,627.0,2026-Q1,productivity,estimated
+ANZ,Profit per Employee,319549.3,2026-Q2,productivity,triangulated
+ANZ,Gross Income per Employee,776112.68,2026-Q2,productivity,triangulated
+ANZ,Expenses per Employee,326253.52,2026-Q2,productivity,triangulated
+ANZ,Profit per Customer,810.29,2026-Q2,productivity,estimated
+ANZ,Gross Income per Customer,1968.0,2026-Q2,productivity,estimated
+ANZ,Expenses per Customer,827.29,2026-Q2,productivity,estimated
+ANZ,Profit per Employee,348732.39,2026-Q3,productivity,triangulated
+ANZ,Gross Income per Employee,785746.48,2026-Q3,productivity,triangulated
+ANZ,Expenses per Employee,295887.32,2026-Q3,productivity,triangulated
+ANZ,Profit per Customer,884.29,2026-Q3,productivity,estimated
+ANZ,Gross Income per Customer,1992.43,2026-Q3,productivity,estimated
+ANZ,Expenses per Customer,750.29,2026-Q3,productivity,estimated
 ASB,Profit per Employee,233056.6,2018-Q2,productivity,triangulated
 ASB,Gross Income per Employee,517811.32,2018-Q2,productivity,triangulated
 ASB,Expenses per Employee,186415.09,2018-Q2,productivity,triangulated
@@ -365,6 +383,24 @@ ASB,Expenses per Employee,330521.74,2025-Q4,productivity,triangulated
 ASB,Profit per Customer,830.29,2025-Q4,productivity,estimated
 ASB,Gross Income per Customer,1855.62,2025-Q4,productivity,estimated
 ASB,Expenses per Customer,724.0,2025-Q4,productivity,estimated
+ASB,Profit per Employee,291478.26,2026-Q1,productivity,triangulated
+ASB,Gross Income per Employee,771652.17,2026-Q1,productivity,triangulated
+ASB,Expenses per Employee,331130.43,2026-Q1,productivity,triangulated
+ASB,Profit per Customer,638.48,2026-Q1,productivity,estimated
+ASB,Gross Income per Customer,1690.29,2026-Q1,productivity,estimated
+ASB,Expenses per Customer,725.33,2026-Q1,productivity,estimated
+ASB,Profit per Employee,258521.74,2026-Q2,productivity,triangulated
+ASB,Gross Income per Employee,761826.09,2026-Q2,productivity,triangulated
+ASB,Expenses per Employee,371652.17,2026-Q2,productivity,triangulated
+ASB,Profit per Customer,566.29,2026-Q2,productivity,estimated
+ASB,Gross Income per Customer,1668.76,2026-Q2,productivity,estimated
+ASB,Expenses per Customer,814.1,2026-Q2,productivity,estimated
+ASB,Profit per Employee,326869.57,2026-Q3,productivity,triangulated
+ASB,Gross Income per Employee,833217.39,2026-Q3,productivity,triangulated
+ASB,Expenses per Employee,358782.61,2026-Q3,productivity,triangulated
+ASB,Profit per Customer,716.0,2026-Q3,productivity,estimated
+ASB,Gross Income per Customer,1825.14,2026-Q3,productivity,estimated
+ASB,Expenses per Customer,785.9,2026-Q3,productivity,estimated
 BNZ,Profit per Employee,222461.54,2018-Q3,productivity,triangulated
 BNZ,Gross Income per Employee,506307.69,2018-Q3,productivity,triangulated
 BNZ,Expenses per Employee,191615.38,2018-Q3,productivity,triangulated
@@ -545,6 +581,24 @@ BNZ,Expenses per Employee,306978.72,2025-Q4,productivity,triangulated
 BNZ,Profit per Customer,915.53,2025-Q4,productivity,estimated
 BNZ,Gross Income per Customer,2179.29,2025-Q4,productivity,estimated
 BNZ,Expenses per Customer,848.71,2025-Q4,productivity,estimated
+BNZ,Profit per Employee,89276.6,2026-Q1,productivity,triangulated
+BNZ,Gross Income per Employee,709191.49,2026-Q1,productivity,triangulated
+BNZ,Expenses per Employee,589191.49,2026-Q1,productivity,triangulated
+BNZ,Profit per Customer,246.82,2026-Q1,productivity,estimated
+BNZ,Gross Income per Customer,1960.71,2026-Q1,productivity,estimated
+BNZ,Expenses per Customer,1628.94,2026-Q1,productivity,estimated
+BNZ,Profit per Employee,279659.57,2026-Q2,productivity,triangulated
+BNZ,Gross Income per Employee,751234.04,2026-Q2,productivity,triangulated
+BNZ,Expenses per Employee,311319.15,2026-Q2,productivity,triangulated
+BNZ,Profit per Customer,773.18,2026-Q2,productivity,estimated
+BNZ,Gross Income per Customer,2076.94,2026-Q2,productivity,estimated
+BNZ,Expenses per Customer,860.71,2026-Q2,productivity,estimated
+BNZ,Profit per Employee,284851.06,2026-Q3,productivity,triangulated
+BNZ,Gross Income per Employee,760936.17,2026-Q3,productivity,triangulated
+BNZ,Expenses per Employee,315234.04,2026-Q3,productivity,triangulated
+BNZ,Profit per Customer,787.53,2026-Q3,productivity,estimated
+BNZ,Gross Income per Customer,2103.76,2026-Q3,productivity,estimated
+BNZ,Expenses per Customer,871.53,2026-Q3,productivity,estimated
 Kiwibank,Profit per Employee,57481.48,2018-Q2,productivity,triangulated
 Kiwibank,Gross Income per Employee,247703.7,2018-Q2,productivity,triangulated
 Kiwibank,Expenses per Employee,171407.41,2018-Q2,productivity,triangulated
@@ -731,6 +785,24 @@ Kiwibank,Expenses per Employee,260480.0,2025-Q4,productivity,triangulated
 Kiwibank,Profit per Customer,227.43,2025-Q4,productivity,triangulated
 Kiwibank,Gross Income per Customer,921.14,2025-Q4,productivity,triangulated
 Kiwibank,Expenses per Customer,620.19,2025-Q4,productivity,triangulated
+Kiwibank,Profit per Employee,66240.0,2026-Q1,productivity,triangulated
+Kiwibank,Gross Income per Employee,369920.0,2026-Q1,productivity,triangulated
+Kiwibank,Expenses per Employee,254240.0,2026-Q1,productivity,triangulated
+Kiwibank,Profit per Customer,157.71,2026-Q1,productivity,triangulated
+Kiwibank,Gross Income per Customer,880.76,2026-Q1,productivity,triangulated
+Kiwibank,Expenses per Customer,605.33,2026-Q1,productivity,triangulated
+Kiwibank,Profit per Employee,46880.0,2026-Q2,productivity,triangulated
+Kiwibank,Gross Income per Employee,366080.0,2026-Q2,productivity,triangulated
+Kiwibank,Expenses per Employee,270720.0,2026-Q2,productivity,triangulated
+Kiwibank,Profit per Customer,111.62,2026-Q2,productivity,triangulated
+Kiwibank,Gross Income per Customer,871.62,2026-Q2,productivity,triangulated
+Kiwibank,Expenses per Customer,644.57,2026-Q2,productivity,triangulated
+Kiwibank,Profit per Employee,55840.0,2026-Q3,productivity,triangulated
+Kiwibank,Gross Income per Employee,376480.0,2026-Q3,productivity,triangulated
+Kiwibank,Expenses per Employee,290400.0,2026-Q3,productivity,triangulated
+Kiwibank,Profit per Customer,132.95,2026-Q3,productivity,triangulated
+Kiwibank,Gross Income per Customer,896.38,2026-Q3,productivity,triangulated
+Kiwibank,Expenses per Customer,691.43,2026-Q3,productivity,triangulated
 Rabobank,Profit per Employee,188571.43,2018-Q4,productivity,estimated
 Rabobank,Gross Income per Employee,620000.0,2018-Q4,productivity,estimated
 Rabobank,Expenses per Employee,327619.05,2018-Q4,productivity,estimated
@@ -905,6 +977,24 @@ Rabobank,Expenses per Employee,479090.91,2025-Q4,productivity,estimated
 Rabobank,Profit per Customer,3433.33,2025-Q4,productivity,estimated
 Rabobank,Gross Income per Customer,8841.67,2025-Q4,productivity,estimated
 Rabobank,Expenses per Customer,4391.67,2025-Q4,productivity,estimated
+Rabobank,Profit per Employee,410000.0,2026-Q1,productivity,estimated
+Rabobank,Gross Income per Employee,1005454.55,2026-Q1,productivity,estimated
+Rabobank,Expenses per Employee,430909.09,2026-Q1,productivity,estimated
+Rabobank,Profit per Customer,3758.33,2026-Q1,productivity,estimated
+Rabobank,Gross Income per Customer,9216.67,2026-Q1,productivity,estimated
+Rabobank,Expenses per Customer,3950.0,2026-Q1,productivity,estimated
+Rabobank,Profit per Employee,249090.91,2026-Q2,productivity,estimated
+Rabobank,Gross Income per Employee,814545.45,2026-Q2,productivity,estimated
+Rabobank,Expenses per Employee,473636.36,2026-Q2,productivity,estimated
+Rabobank,Profit per Customer,2283.33,2026-Q2,productivity,estimated
+Rabobank,Gross Income per Customer,7466.67,2026-Q2,productivity,estimated
+Rabobank,Expenses per Customer,4341.67,2026-Q2,productivity,estimated
+Rabobank,Profit per Employee,487272.73,2026-Q3,productivity,estimated
+Rabobank,Gross Income per Employee,1168181.82,2026-Q3,productivity,estimated
+Rabobank,Expenses per Employee,488181.82,2026-Q3,productivity,estimated
+Rabobank,Profit per Customer,4466.67,2026-Q3,productivity,estimated
+Rabobank,Gross Income per Customer,10708.33,2026-Q3,productivity,estimated
+Rabobank,Expenses per Customer,4475.0,2026-Q3,productivity,estimated
 Westpac,Profit per Employee,200640.0,2018-Q3,productivity,triangulated
 Westpac,Gross Income per Employee,441200.0,2018-Q3,productivity,triangulated
 Westpac,Expenses per Employee,180720.0,2018-Q3,productivity,triangulated
@@ -1085,3 +1175,21 @@ Westpac,Expenses per Employee,353116.28,2025-Q4,productivity,triangulated
 Westpac,Profit per Customer,712.75,2025-Q4,productivity,estimated
 Westpac,Gross Income per Customer,1915.5,2025-Q4,productivity,estimated
 Westpac,Expenses per Customer,949.0,2025-Q4,productivity,estimated
+Westpac,Profit per Employee,213860.47,2026-Q1,productivity,triangulated
+Westpac,Gross Income per Employee,689767.44,2026-Q1,productivity,triangulated
+Westpac,Expenses per Employee,349581.4,2026-Q1,productivity,triangulated
+Westpac,Profit per Customer,574.75,2026-Q1,productivity,estimated
+Westpac,Gross Income per Customer,1853.75,2026-Q1,productivity,estimated
+Westpac,Expenses per Customer,939.5,2026-Q1,productivity,estimated
+Westpac,Profit per Employee,243534.88,2026-Q2,productivity,triangulated
+Westpac,Gross Income per Employee,675813.95,2026-Q2,productivity,triangulated
+Westpac,Expenses per Employee,353953.49,2026-Q2,productivity,triangulated
+Westpac,Profit per Customer,654.5,2026-Q2,productivity,estimated
+Westpac,Gross Income per Customer,1816.25,2026-Q2,productivity,estimated
+Westpac,Expenses per Customer,951.25,2026-Q2,productivity,estimated
+Westpac,Profit per Employee,241209.3,2026-Q3,productivity,triangulated
+Westpac,Gross Income per Employee,704279.07,2026-Q3,productivity,triangulated
+Westpac,Expenses per Employee,357209.3,2026-Q3,productivity,triangulated
+Westpac,Profit per Customer,648.25,2026-Q3,productivity,estimated
+Westpac,Gross Income per Customer,1892.75,2026-Q3,productivity,estimated
+Westpac,Expenses per Customer,960.0,2026-Q3,productivity,estimated
