@@ -75,6 +75,9 @@ Recommended sequencing for open items. Reflects: (1) items that unblock other it
 35. W-0087 — Standardised footer with navigation links on all four pages
 36. W-0088 — Persist bank selection and period-range to localStorage
 
+**Data currency (Phase 21, from the 2026-12 audit) — do before more features:**
+W-0103 (OCR load path), W-0108 (auto-process on upload), W-0105 (reference data), W-0106 (productivity rounding and staleness), W-0109 (freshness panel), then spikes W-0104, W-0107, W-0110, W-0111, and W-0112 (coverage).
+
 **Later — polish and depth:**
 37–onwards: drill-downs (W-0038, W-0039), advanced analytics (W-0044, W-0065), export (W-0041, W-0063), pipeline automation (W-0059, W-0061)
 
@@ -2003,3 +2006,209 @@ updated: 2026-05-02
 ### Outcome
 
 A new "Analysis ▾" entry is added to the `<nav>` on `docs/index.html` only (not on inner pages where the new views do not exist). On desktop, the entry is a button that toggles a dropdown panel listing: Correlations, Dimensionality Reduction, Strategy Scorecard, and Market Context. Clicking a list item activates the corresponding tab (or expands the corresponding section) and scrolls to it. On viewports narrower than 768 px, the dropdown items are rendered as a flat stacked list within the nav without nesting. The existing nav links (Dashboard, Data Sources, Glossary, Disclosures) are unchanged. The new nav entry is appended after the existing links. The dropdown uses no external library; it is implemented as a `<details>`/`<summary>` element or a `button` + `aria-expanded` pattern consistent with the existing nav structure. Depends on W-0094, W-0095, W-0096, and W-0098 being in place so the linked views exist.
+
+---
+
+## Phase 21: Data Currency and Manual Refresh (Audit 2026-12-10)
+
+Opened after the RBNZ Cloudflare block (ADR-0008) and a manual data load exposed stale and manual inputs. Items are additive.
+
+---
+
+### W-0101
+
+status: done
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Agent instructions live in `AGENTS.md` (not `.github/copilot-instructions.md`), the `.github/skills` submodule points at the latest `davidamitchell/Skills` commit, and AGENTS.md documents the submodule update command, branch-and-PR rule and manual data inputs.
+
+### Context
+
+Cross-agent convention; ADR-0009. Completed in the documentation PR.
+
+---
+
+### W-0102
+
+status: done
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+`data-refresh.md` documents, for each data input (dashboard XLSX, OCR, employee/customer reference, disclosure PDFs), where to download it, where to commit it, which command regenerates outputs, and the cadence. README matches current workflows and layout.
+
+### Context
+
+Source is blocked for automation (ADR-0008). Completed in the documentation PR.
+
+---
+
+### W-0103
+
+status: done
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A single documented path loads the RBNZ B2 OCR file: `parse_ocr` falls back to a committed (not git-ignored) file such as `data/rbnz-ocr.xlsx`, mirroring `committed_file` for the dashboard, and a `Process OCR` workflow runs `scripts/process_ocr.py` and commits `ocr.csv` / `ocr.json`. After a manual upload, `docs/index.html` shows the OCR line and rate-change annotations.
+
+### Context
+
+`data/raw/*.xlsx` is git-ignored, so a manual OCR upload currently needs `git add -f`. No workflow runs `process_ocr.py`, and `ocr.json` has never been committed, so the OCR overlay silently renders nothing. Needs tests for the fallback. Depends on a real B2 file to validate the parser.
+
+### Notes
+
+`committed_file` fallback and `Process Uploads` workflow added.
+
+---
+
+### W-0104
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A written spike finding states whether any public, scriptable source reproduces RBNZ B2 OCR values exactly (candidates: eolas.nz mirror, BIS/OECD policy rates, RBNZ via a non-blocked route), with URL, licence, access method and a value comparison against the RBNZ file. The outcome is adopt or reject, recorded in `learnings.md` and an ADR if adopted.
+
+### Context
+
+Probes from this environment: RBNZ 403, BIS and FRED URLs 404, OECD unreachable. Candidates are unverified. Use the `research` skill.
+
+---
+
+### W-0105
+
+status: ready
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+`data/reference/employees.csv` and `customers.csv` contain 2025-12-31 (or latest published) data points for ANZ, ASB, BNZ, Kiwibank, Rabobank and Westpac, each with a document-level `source` and a `confidence` tier, so 2025 and 2026 productivity quarters no longer reuse end-2024 headcount.
+
+### Context
+
+Latest rows are 2024-12-31. Values are transcribed from annual reports and KPMG FIPS (see `data-refresh.md` section 3). Annual task; follow the Financial Accuracy rules (no imputation).
+
+---
+
+### W-0106
+
+status: ready
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Productivity rows are stored unrounded (matching the no-rounding rule) and carry a staleness signal: the output records the `period_end` of the reference data point used, and the dashboard shows a note when it is more than 12 months before the quarter.
+
+### Context
+
+`compute_productivity.py` rounds to 2 dp and silently carries the last reference value forward indefinitely. Change affects `productivity.csv` schema, so add a CHANGELOG entry and update tests and `glossary.md`.
+
+---
+
+### W-0107
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A short finding explains the roughly 32% jump in ANZ Operating Expenses from 2026-Q1 (438.9) to 2026-Q2 (579.1) as either a genuine one-off or a source anomaly, and checks the rest of the 2026 quarters for other outliers across banks.
+
+### Context
+
+Found while auditing the 2026-12-10 data load. No manual edits to values: if the source is wrong it stays and is annotated.
+
+---
+
+### W-0108
+
+status: done
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A workflow runs `process_data.py` and `compute_productivity.py` and opens a pull request (not a direct commit to main) when `data/Bank-Financial-Strength-Dashboard-Data.xlsx` changes on main, so uploading the XLSX is the only manual step.
+
+### Context
+
+After a manual upload nothing triggers processing today (`Process Data` only follows `Fetch Data`). Must follow the idempotency guard (`git diff --cached --quiet`) and keep scripts under `scripts/` with tests per the Actions conventions.
+
+### Notes
+
+Implemented as the bot-commit `Process Uploads` workflow (consistent with existing workflows) rather than a PR; revisit if direct bot commits to `main` become a concern.
+
+---
+
+### W-0109
+
+status: ready
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A per-source freshness panel on the dashboard shows the latest period for dashboard metrics, OCR, reference data and each bank's latest disclosure, and flags sources older than their expected cadence.
+
+### Context
+
+W-0060 added a badge for the dashboard data only. The audit found OCR, reference and disclosure data silently stale. Data comes from the existing JSON; no new dependency.
+
+---
+
+### W-0110
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Disclosure PDFs are current to the latest half-year for ANZ, ASB, BNZ and Kiwibank, Rabobank has the reachable periods loaded, and Westpac has at least one period, using the manual path in `data-refresh.md` where banks block runners. `config/sources.yaml` statuses match reality.
+
+### Context
+
+Latest local PDFs: ANZ 2025-09, ASB 2025-06, BNZ 2024-09, Kiwibank 2025-12, Rabobank 2022-12, Westpac none. Overlaps S-0007 (Westpac via NZX).
+
+---
+
+### W-0111
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+An accessibility and resilience audit of `docs/*.html` is recorded with fixes listed: keyboard operation of tabs and dropdown, chart text alternatives, colour contrast, and graceful behaviour when the Chart.js CDN or Google Fonts are unavailable (self-hosted or fallback).
+
+### Context
+
+`docs/index.html` is about 3,500 lines with 19 `aria-` attributes and CDN dependencies. Code-read only; not yet tested in a browser. Self-hosting a library needs an ADR.
+
+---
+
+### W-0112
+
+status: ready
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Test coverage for `src/ingestion/fetch.py` (currently 71%) and `src/processing/extract_disclosures.py` (87%) reaches at least 90%, covering HTTP error paths and the uncovered extraction branches.
+
+### Context
+
+From the coverage report at 218 tests, 91% overall. Use mocked HTTP; no network in tests.

@@ -9,7 +9,12 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+### Added
+- `Process Uploads` workflow regenerates metrics, productivity and OCR outputs when an uploaded source file changes on `main`. OCR parsing now falls back to the committed `data/rbnz-ocr.xlsx` (`committed_file` in `config/sources.yaml`).
+
 ### Changed
+- Agent instructions moved from `.github/copilot-instructions.md` to `AGENTS.md` (ADR-0009). `.github/skills` submodule updated to latest `davidamitchell/Skills`.
+- Added `data-refresh.md` documenting the manual refresh of every data input; README rewritten to match current workflows and layout.
 - `Fetch Data` workflow is now `workflow_dispatch` only; the monthly schedule was removed because the RBNZ host blocks runner IPs with a Cloudflare 403. Refresh by uploading the XLSX manually (ADR-0008).
 
 ### Added

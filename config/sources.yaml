@@ -29,6 +29,8 @@ ocr:
         and NZD interest rate swap rates at monthly close.
         Used to provide macroeconomic context for bank performance metrics.
       output_file: data/raw/rbnz-ocr.xlsx
+      # Manual upload (RBNZ blocks automated downloads, ADR-0008); see data-refresh.md.
+      committed_file: data/rbnz-ocr.xlsx
       investor_relations_url: https://www.rbnz.govt.nz/statistics/series/data-file-index-page
 
 financial_disclosures:

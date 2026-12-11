@@ -13,6 +13,7 @@ from src.processing.parse_ocr import (
     _extract_monthly,
     _find_ocr_column,
     _monthly_to_quarterly,
+    _resolve_xlsx_path,
     parse_ocr,
 )
 
@@ -278,3 +279,22 @@ def test_parse_ocr_monthly_to_quarterly_conversion(tmp_path: Path) -> None:
     assert len(rows) == 1
     assert rows[0]["period"] == "2024-Q1"
     assert rows[0]["value"] == 5.25  # last month of Q1
+
+
+def test_resolve_prefers_output_file_then_committed_file(tmp_path: Path) -> None:
+    """The fetched copy wins; the manually committed file is the fallback."""
+    committed = tmp_path / "committed.xlsx"
+    committed.touch()
+    cfg = {
+        "ocr": {
+            "xlsx_sources": [
+                {"output_file": str(tmp_path / "missing.xlsx"), "committed_file": str(committed)}
+            ]
+        }
+    }
+    assert _resolve_xlsx_path(None, cfg, tmp_path) == committed
+
+    fetched = tmp_path / "fetched.xlsx"
+    fetched.touch()
+    cfg["ocr"]["xlsx_sources"][0]["output_file"] = str(fetched)
+    assert _resolve_xlsx_path(None, cfg, tmp_path) == fetched

@@ -1,4 +1,6 @@
-# Copilot Instructions — Companies Performance
+# AGENTS.md — Companies Performance
+
+Instructions for all AI coding agents working in this repository (GitHub Copilot, Claude, Codex and others). This file replaced `.github/copilot-instructions.md` (ADR-0009).
 
 ## Purpose
 
@@ -8,7 +10,7 @@ This repository tracks the financial performance of companies using structured d
 
 ## Skills
 
-Skills are stored as sub-agent definitions in `.github/skills/`. Load the relevant skill at the start of any task that matches its description — do not synthesise a substitute.
+Skills live in the `.github/skills/` git submodule ([davidamitchell/Skills](https://github.com/davidamitchell/Skills)); each skill is `.github/skills/<name>/SKILL.md`. If the directory is empty, run `git submodule update --init --remote .github/skills`. Load the relevant skill at the start of any task that matches its description — do not synthesise a substitute. Bump the submodule with `git submodule update --remote .github/skills` and commit the pointer.
 
 | Skill | When to use |
 |---|---|
@@ -21,6 +23,7 @@ Skills are stored as sub-agent definitions in `.github/skills/`. Load the releva
 | `technical-writer` | Writing and updating documentation (ADRs, `PROGRESS.md`, `learnings.md`, `glossary.md`). |
 | `adr` / `decisions` | Drafting Architecture Decision Records in `docs-adr/`. Use when making a significant technical decision. |
 | `research` | Investigating unknowns before acting. Use when an item requires discovery before implementation. |
+| `plain-language` / `remove-ai-slop` | Tightening prose in documentation before it is committed. |
 | `feedback` | Evaluating non-code outputs (documentation, data analysis, UI copy) before marking an item done. |
 
 **How to invoke a skill**: Call the skill sub-agent at the start of work that matches its scope. Skills compose — `backlog-worker` orchestrates `swe`, `tdd`, `code-review`, `technical-writer`, and `feedback` as needed for each item.
@@ -40,6 +43,29 @@ Every significant task maps to a skill chain. Apply in sequence rather than work
 | Implement a feature or fix a bug | `swe` (design) → `tdd` (test-first) → `code-review` (verify) |
 | Write or improve documentation | `technical-writer` → `feedback` |
 | Write an ADR | `decisions` |
+
+---
+
+## Working Rules
+
+- Never commit or push directly to `main`. Use a feature branch and open a pull request.
+- Check for a pull request template under `.github/` before opening a PR and follow it.
+- Run `make check` and `make test` (use a virtualenv: `python -m venv .venv && .venv/bin/pip install -e ".[dev]"`) before every PR.
+
+---
+
+## Manual Data Inputs
+
+Several sources cannot be fetched by GitHub Actions because the hosts block datacenter IPs (RBNZ dashboard and B2 OCR: Cloudflare 403; some bank CDNs: 403/timeout). **Do not retry automated fetches or add headless-browser scraping** — see ADR-0008. The authoritative procedure for every source (where to download, where to commit, which command to run, how often) is [`data-refresh.md`](data-refresh.md). Read it before touching any data file, and update it in the same PR whenever a source, path, or step changes.
+
+| Source | Committed path | Cadence |
+|---|---|---|
+| RBNZ Bank Financial Strength Dashboard XLSX | `data/Bank-Financial-Strength-Dashboard-Data.xlsx` | Quarterly |
+| RBNZ B2 OCR XLSX | `data/rbnz-ocr.xlsx` | Quarterly |
+| Employee / customer reference | `data/reference/employees.csv`, `customers.csv` | Annual |
+| Bank disclosure PDFs | `data/raw/financial_disclosures/<bank>/` | Half-yearly |
+
+Never hand-edit processed outputs; regenerate them with the scripts.
 
 ---
 

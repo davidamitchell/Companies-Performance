@@ -594,3 +594,28 @@ The scheduled Fetch Data workflow has failed since 2026-06-01: the RBNZ dashboar
 ### Why
 
 Spike showed the RBNZ host refuses both plain HTTP and a headless Chromium from a datacenter IP (Cloudflare 403 / "access restricted"), so Playwright would not fix the scheduled fetch. Manual quarterly upload is the chosen approach.
+
+## 2026-12-11 — Documentation, AGENTS.md, skills update, backlog (Phase 21)
+
+### What changed
+
+- Updated the `.github/skills` submodule to latest `davidamitchell/Skills` (it was uninitialised in this checkout).
+- Moved `.github/copilot-instructions.md` to `AGENTS.md`; added submodule commands, working rules and a Manual Data Inputs section (ADR-0009).
+- Added `data-refresh.md` (runbook for all four data inputs) and rewrote `README.md` to match current workflows and layout.
+- Added Phase 21 to `BACKLOG.md` (W-0101 to W-0112) from the audit; W-0101 and W-0102 are done.
+
+### Why
+
+The RBNZ block means data refresh is manual, but the procedure was undocumented, and an audit found OCR, reference and disclosure data stale. Used skills: `technical-writer`, `backlog-manager`, `decisions`.
+
+### Retrospective
+
+- Friction: a git-ignore rule (`data/raw/*.xlsx`) conflicts with manual OCR upload; captured as W-0103.
+- Root cause of the stale data: no per-source freshness check; W-0109 addresses the class.
+- Assumption not verified: public OCR alternatives (W-0104).
+
+## 2026-12-11 — W-0103 and W-0108: OCR load path and Process Uploads workflow
+
+- `parse_ocr` falls back to `committed_file` (`data/rbnz-ocr.xlsx`); test added.
+- New `.github/workflows/process-uploads.yml` regenerates metrics, productivity and OCR when an uploaded source changes on main.
+- Docs (`data-refresh.md`, `AGENTS.md`, `README.md`) and CHANGELOG updated. Parser still untested on a real B2 file.
