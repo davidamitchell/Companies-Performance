@@ -20,6 +20,7 @@ Format: [MADR (Markdown Architectural Decision Records)](https://adr.github.io/m
 | [ADR-0006](0006-agent-instructions-governance.md) | Agent Instructions Format and Governance Standards | Accepted | 2026-05-02 |
 | [ADR-0007](0007-scorecard-per-bank-comparison.md) | Strategy Scorecard — Per-Bank Comparison over Sector Average | Accepted | 2026-05-03 |
 | [ADR-0008](0008-manual-rbnz-refresh-cloudflare-block.md) | Manual RBNZ Dashboard Refresh (Cloudflare Block) | Accepted | 2026-12-11 |
+| [ADR-0009](0009-agents-md-instructions.md) | Agent Instructions in AGENTS.md | Accepted | 2026-12-11 |
 
 ---
 
