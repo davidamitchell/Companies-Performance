@@ -9,6 +9,9 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+### Changed
+- `Fetch Data` workflow is now `workflow_dispatch` only; the monthly schedule was removed because the RBNZ host blocks runner IPs with a Cloudflare 403. Refresh by uploading the XLSX manually (ADR-0008).
+
 ### Added
 - **W-0091**: `config/metrics.yaml` extended with `controllability` section classifying every canonical metric as High / Medium / Low / Hybrid. `config/metric_groups.yaml` (new file) defines three metric groups: Management Controllable, Market-Driven, Productivity-Focused. `glossary.md` updated with controllability level definitions.
 - **W-0092**: "Group" dropdown added to sticky controls bar in `docs/index.html`. Options: All Metrics, Management Controllable, Market-Driven, Productivity-Focused. Persisted to `localStorage["metricGroup"]`.
