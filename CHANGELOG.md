@@ -10,6 +10,14 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- `Process Uploads` workflow regenerates metrics, productivity and OCR outputs when an uploaded source file changes on `main`. OCR parsing now falls back to the committed `data/rbnz-ocr.xlsx` (`committed_file` in `config/sources.yaml`).
+
+### Changed
+- Agent instructions moved from `.github/copilot-instructions.md` to `AGENTS.md` (ADR-0009). `.github/skills` submodule updated to latest `davidamitchell/Skills`.
+- Added `data-refresh.md` documenting the manual refresh of every data input; README rewritten to match current workflows and layout.
+- `Fetch Data` workflow is now `workflow_dispatch` only; the monthly schedule was removed because the RBNZ host blocks runner IPs with a Cloudflare 403. Refresh by uploading the XLSX manually (ADR-0008).
+
+### Added
 - **W-0091**: `config/metrics.yaml` extended with `controllability` section classifying every canonical metric as High / Medium / Low / Hybrid. `config/metric_groups.yaml` (new file) defines three metric groups: Management Controllable, Market-Driven, Productivity-Focused. `glossary.md` updated with controllability level definitions.
 - **W-0092**: "Group" dropdown added to sticky controls bar in `docs/index.html`. Options: All Metrics, Management Controllable, Market-Driven, Productivity-Focused. Persisted to `localStorage["metricGroup"]`.
 - **W-0093**: Collapsible "Golden Metrics" sparkline panel added to `docs/index.html`. Renders 8-quarter sparklines for CET1, ROE, CTI, NIM, NPL Ratio, and CFR.
