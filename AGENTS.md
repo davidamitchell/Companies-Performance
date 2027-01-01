@@ -21,7 +21,7 @@ Skills live in the `.github/skills/` git submodule ([davidamitchell/Skills](http
 | `tdd` | Writing tests before or alongside implementation. Use with `swe` for all production code changes. |
 | `code-review` | Reviewing completed code for quality, correctness, and adherence to conventions. Apply at the end of every `backlog-worker` cycle. |
 | `technical-writer` | Writing and updating documentation (ADRs, `PROGRESS.md`, `learnings.md`, `glossary.md`). |
-| `adr` / `decisions` | Drafting Architecture Decision Records in `docs-adr/`. Use when making a significant technical decision. |
+| `adr` | Drafting Architecture Decision Records in `docs-adr/`. Use when making a significant technical decision. |
 | `research` | Investigating unknowns before acting. Use when an item requires discovery before implementation. |
 | `plain-language` / `remove-ai-slop` | Tightening prose in documentation before it is committed. |
 | `feedback` | Evaluating non-code outputs (documentation, data analysis, UI copy) before marking an item done. |
@@ -42,7 +42,7 @@ Every significant task maps to a skill chain. Apply in sequence rather than work
 | Work the backlog | `backlog-manager` (refine to `ready`) → `backlog-worker` (execute to `done`) |
 | Implement a feature or fix a bug | `swe` (design) → `tdd` (test-first) → `code-review` (verify) |
 | Write or improve documentation | `technical-writer` → `feedback` |
-| Write an ADR | `decisions` |
+| Write an ADR | `adr` |
 
 ---
 
@@ -97,7 +97,7 @@ Record every user-facing schema or pipeline change in `CHANGELOG.md`. Follow [Ke
 
 ## ADR Mandate
 
-Every non-trivial architectural or design decision must be recorded as an ADR in `docs-adr/`. Use the `decisions` skill. Format: MADR. Files named `docs-adr/NNNN-short-title.md`. Update `docs-adr/README.md` after adding.
+Every non-trivial architectural or design decision must be recorded as an ADR in `docs-adr/`. Use the `adr` skill. Format: MADR. Files named `docs-adr/NNNN-short-title.md`. Update `docs-adr/README.md` after adding.
 
 **An ADR is required** any time a change involves one or more of the following:
 

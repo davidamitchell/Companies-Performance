@@ -2212,3 +2212,19 @@ Test coverage for `src/ingestion/fetch.py` (currently 71%) and `src/processing/e
 ### Context
 
 From the coverage report at 218 tests, 91% overall. Use mocked HTTP; no network in tests.
+
+---
+
+### W-0113
+
+status: done
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+No live instruction names a skill called `decisions`, which the Skills repository does not have; they name `adr`.
+
+### Context
+
+The `decisions` folder in Skills holds one decision record and no skill. Three lines in `AGENTS.md` changed; past records are left as written.
